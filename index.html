@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXORA Climate AI — Intelligent Weather Intelligence</title>
+  <meta name="description" content="NEXORA Climate AI — The world's most advanced AI-powered weather intelligence platform. Real-time forecasts, predictive analytics, and climate insights." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ========== LOADING SCREEN ========== -->
+  <div id="loader" class="loader">
+    <div class="loader-inner">
+      <div class="loader-logo">
+        <span class="loader-n">N</span><span class="loader-x">X</span><span class="loader-r">R</span>
+      </div>
+      <div class="loader-title">NEXORA CLIMATE AI</div>
+      <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+      <div class="loader-status" id="loaderStatus">Initializing AI Core...</div>
+    </div>
+  </div>
+
+  <!-- ========== FLOATING PARTICLES ========== -->
+  <div id="particles" class="particles-container"></div>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <div class="brand-icon"><i class="fas fa-satellite-dish"></i></div>
+        <span class="brand-name">NEXORA</span>
+        <span class="brand-tag">Climate AI</span>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#weather" class="nav-link">Forecast</a></li>
+        <li><a href="#features" class="nav-link">Features</a></li>
+        <li><a href="#ai-assistant" class="nav-link">AI Core</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="btn-ghost" id="loginBtn">Log In</button>
+        <button class="btn-primary" id="signupBtn">Get Started</button>
+        <button class="nav-toggle" id="navToggle"><i class="fas fa-bars"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== HERO SECTION ========== -->
+  <section class="hero" id="home">
+    <div class="hero-grid-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        AI-Powered • Real-Time • Global Coverage
+      </div>
+      <h1 class="hero-title">
+        The Future of<br />
+        <span class="gradient-text">Climate Intelligence</span><br />
+        Is Here
+      </h1>
+      <p class="hero-sub">
+        NEXORA harnesses quantum-grade AI models to deliver hyper-accurate weather forecasting,
+        climate pattern analysis, and predictive storm intelligence — built for the next generation.
+      </p>
+      <div class="hero-cta">
+        <button class="btn-primary btn-lg" id="heroExploreBtn">
+          <i class="fas fa-rocket"></i> Launch Dashboard
+        </button>
+        <button class="btn-outline btn-lg" id="heroWatchBtn">
+          <i class="fas fa-play-circle"></i> Watch Demo
+        </button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-num">197+</span>
+          <span class="stat-label">Countries</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num">99.8%</span>
+          <span class="stat-label">Accuracy</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num">2.4M+</span>
+          <span class="stat-label">Active Users</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num">0.3s</span>
+          <span class="stat-label">Response Time</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="globe-wrapper">
+        <div class="globe">
+          <div class="globe-ring ring-1"></div>
+          <div class="globe-ring ring-2"></div>
+          <div class="globe-ring ring-3"></div>
+          <div class="globe-core">
+            <i class="fas fa-globe-americas"></i>
+          </div>
+          <div class="globe-orbit orbit-1">
+            <div class="orbit-dot"></div>
+          </div>
+          <div class="globe-orbit orbit-2">
+            <div class="orbit-dot"></div>
+          </div>
+        </div>
+        <div class="floating-card card-temp">
+          <i class="fas fa-temperature-high"></i>
+          <span>24°C</span>
+          <small>New York</small>
+        </div>
+        <div class="floating-card card-wind">
+          <i class="fas fa-wind"></i>
+          <span>18 km/h</span>
+          <small>Wind Speed</small>
+        </div>
+        <div class="floating-card card-rain">
+          <i class="fas fa-cloud-rain"></i>
+          <span>67%</span>
+          <small>Precipitation</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== WEATHER SEARCH SECTION ========== -->
+  <section class="weather-section" id="weather">
+    <div class="section-container">
+      <div class="section-header">
+        <div class="section-label">LIVE INTELLIGENCE</div>
+        <h2 class="section-title">Search Any City, <span class="gradient-text">Anywhere</span></h2>
+        <p class="section-sub">Real-time weather data powered by satellite telemetry and AI pattern recognition</p>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="search-wrapper">
+        <div class="search-box">
+          <i class="fas fa-search search-icon"></i>
+          <input type="text" id="cityInput" class="search-input" placeholder="Enter city name — Tokyo, Berlin, New York..." autocomplete="off" />
+          <button class="search-btn" id="searchBtn">
+            <span>Analyze</span>
+            <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+        <div class="search-suggestions" id="suggestions"></div>
+      </div>
+
+      <!-- Weather Display -->
+      <div class="weather-display" id="weatherDisplay" style="display:none;">
+
+        <!-- Current Weather Card -->
+        <div class="current-weather-card" id="currentWeather">
+          <div class="weather-card-header">
+            <div class="city-info">
+              <h3 id="cityName" class="city-name">--</h3>
+              <div id="cityMeta" class="city-meta"><i class="fas fa-map-marker-alt"></i> <span>--</span></div>
+            </div>
+            <div class="weather-badge" id="weatherBadge">--</div>
+          </div>
+          <div class="weather-main">
+            <div class="temp-display">
+              <div class="temp-icon" id="tempIcon"><i class="fas fa-sun"></i></div>
+              <div class="temp-value">
+                <span id="mainTemp">--</span>
+                <span class="temp-unit">°C</span>
+              </div>
+            </div>
+            <div class="weather-desc" id="weatherDesc">--</div>
+          </div>
+          <div class="weather-metrics">
+            <div class="metric">
+              <i class="fas fa-tint"></i>
+              <span id="humidity">--</span>
+              <label>Humidity</label>
+            </div>
+            <div class="metric">
+              <i class="fas fa-wind"></i>
+              <span id="windSpeed">--</span>
+              <label>Wind</label>
+            </div>
+            <div class="metric">
+              <i class="fas fa-compress-arrows-alt"></i>
+              <span id="pressure">--</span>
+              <label>Pressure</label>
+            </div>
+            <div class="metric">
+              <i class="fas fa-eye"></i>
+              <span id="visibility">--</span>
+              <label>Visibility</label>
+            </div>
+            <div class="metric">
+              <i class="fas fa-thermometer-half"></i>
+              <span id="feelsLike">--</span>
+              <label>Feels Like</label>
+            </div>
+            <div class="metric">
+              <i class="fas fa-sun"></i>
+              <span id="uvIndex">--</span>
+              <label>UV Index</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hourly Forecast -->
+        <div class="forecast-section">
+          <h4 class="forecast-title"><i class="fas fa-clock"></i> Hourly Forecast</h4>
+          <div class="hourly-scroll" id="hourlyForecast"></div>
+        </div>
+
+        <!-- 7-Day Forecast -->
+        <div class="forecast-section">
+          <h4 class="forecast-title"><i class="fas fa-calendar-week"></i> 7-Day Forecast</h4>
+          <div class="weekly-grid" id="weeklyForecast"></div>
+        </div>
+
+        <!-- Sun Timeline -->
+        <div class="sun-timeline-card">
+          <h4 class="forecast-title"><i class="fas fa-sun"></i> Solar Timeline</h4>
+          <div class="sun-timeline">
+            <div class="sun-point sunrise">
+              <i class="fas fa-sunrise"></i>
+              <span id="sunrise">--</span>
+              <label>Sunrise</label>
+            </div>
+            <div class="sun-track">
+              <div class="sun-arc"></div>
+              <div class="sun-traveler" id="sunTraveler"></div>
+            </div>
+            <div class="sun-point sunset">
+              <i class="fas fa-sunset"></i>
+              <span id="sunset">--</span>
+              <label>Sunset</label>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Empty State -->
+      <div class="weather-empty" id="weatherEmpty">
+        <div class="empty-icon">
+          <i class="fas fa-satellite"></i>
+        </div>
+        <h3>Ready for Liftoff</h3>
+        <p>Enter a city name above to engage NEXORA's AI climate engine</p>
+        <div class="quick-cities">
+          <span class="quick-label">Quick access:</span>
+          <button class="quick-city" data-city="London">London</button>
+          <button class="quick-city" data-city="Tokyo">Tokyo</button>
+          <button class="quick-city" data-city="New York">New York</button>
+          <button class="quick-city" data-city="Dubai">Dubai</button>
+          <button class="quick-city" data-city="Berlin">Berlin</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========== FEATURES SECTION ========== -->
+  <section class="features-section" id="features">
+    <div class="section-container">
+      <div class="section-header">
+        <div class="section-label">NEXORA TECHNOLOGY</div>
+        <h2 class="section-title">Enterprise-Grade <span class="gradient-text">Climate Tech</span></h2>
+        <p class="section-sub">Built on distributed AI infrastructure with military-grade precision</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card" data-delay="0">
+          <div class="feature-icon-wrap">
+            <div class="feature-icon"><i class="fas fa-brain"></i></div>
+          </div>
+          <h3 class="feature-title">Quantum AI Engine</h3>
+          <p class="feature-desc">Neural network trained on 50 years of global climate data, processing 4 billion data points per second for unmatched forecast accuracy.</p>
+          <div class="feature-tag">v4.7 Neural Core</div>
+        </div>
+        <div class="feature-card" data-delay="100">
+          <div class="feature-icon-wrap">
+            <div class="feature-icon"><i class="fas fa-satellite"></i></div>
+          </div>
+          <h3 class="feature-title">Satellite Telemetry</h3>
+          <p class="feature-desc">Live data streams from 847 weather satellites, 23,000 ground stations, and ocean buoys updated every 60 seconds.</p>
+          <div class="feature-tag">Real-Time Sync</div>
+        </div>
+        <div class="feature-card" data-delay="200">
+          <div class="feature-icon-wrap">
+            <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+          </div>
+          <h3 class="feature-title">Storm Prediction AI</h3>
+          <p class="feature-desc">Detect and track severe weather events 72 hours in advance with hyperlocal precision down to 500-meter resolution.</p>
+          <div class="feature-tag">72hr Advance Warning</div>
+        </div>
+        <div class="feature-card" data-delay="300">
+          <div class="feature-icon-wrap">
+            <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+          </div>
+          <h3 class="feature-title">Climate Analytics</h3>
+          <p class="feature-desc">Historical trend analysis, seasonal pattern modeling, and 30-year climate projections powered by NEXORA's proprietary algorithms.</p>
+          <div class="feature-tag">30yr Projections</div>
+        </div>
+        <div class="feature-card" data-delay="400">
+          <div class="feature-icon-wrap">
+            <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+          </div>
+          <h3 class="feature-title">Enterprise Security</h3>
+          <p class="feature-desc">AES-256 encrypted data pipelines, SOC 2 Type II compliant, with 99.99% uptime SLA backed by multi-region redundancy.</p>
+          <div class="feature-tag">SOC 2 Certified</div>
+        </div>
+        <div class="feature-card" data-delay="500">
+          <div class="feature-icon-wrap">
+            <div class="feature-icon"><i class="fas fa-code"></i></div>
+          </div>
+          <h3 class="feature-title">Developer API</h3>
+          <p class="feature-desc">RESTful and GraphQL APIs with SDKs in 12 languages. 10M+ monthly API calls with sub-300ms response times globally.</p>
+          <div class="feature-tag">10M+ API Calls/mo</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== AI ASSISTANT SECTION ========== -->
+  <section class="ai-section" id="ai-assistant">
+    <div class="section-container">
+      <div class="ai-layout">
+        <div class="ai-info">
+          <div class="section-label">NEXORA AI CORE</div>
+          <h2 class="section-title">Your Personal <span class="gradient-text">Climate AI</span> Assistant</h2>
+          <p class="section-sub">Ask anything about weather, climate science, or get AI-powered recommendations tailored to your location and lifestyle.</p>
+          <div class="ai-features-list">
+            <div class="ai-feat"><i class="fas fa-check-circle"></i> Natural language weather queries</div>
+            <div class="ai-feat"><i class="fas fa-check-circle"></i> Smart clothing & activity recommendations</div>
+            <div class="ai-feat"><i class="fas fa-check-circle"></i> Travel weather intelligence</div>
+            <div class="ai-feat"><i class="fas fa-check-circle"></i> Climate change impact analysis</div>
+            <div class="ai-feat"><i class="fas fa-check-circle"></i> Agricultural weather planning</div>
+          </div>
+          <button class="btn-primary btn-lg" id="openAiChat">
+            <i class="fas fa-comment-dots"></i> Chat with AI Core
+          </button>
+        </div>
+        <div class="ai-chat-demo">
+          <div class="chat-window">
+            <div class="chat-header">
+              <div class="chat-avatar"><i class="fas fa-robot"></i></div>
+              <div class="chat-title">
+                <span>NEXORA AI Core</span>
+                <small><span class="online-dot"></span> Online — Sub-second response</small>
+              </div>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+              <div class="chat-msg ai">
+                <div class="msg-bubble">Hello! I'm NEXORA's Climate AI. Ask me anything about weather, climate science, or get personalized forecasts. I'm powered by advanced neural networks trained on decades of global climate data. 🌍</div>
+              </div>
+            </div>
+            <div class="chat-input-area">
+              <input type="text" id="aiInput" class="chat-input" placeholder="Ask the AI: Will it rain tomorrow in Paris?" />
+              <button class="chat-send" id="aiSendBtn"><i class="fas fa-paper-plane"></i></button>
+            </div>
+            <div class="chat-suggestions">
+              <button class="chat-chip" data-q="What's the best time to visit Maldives?">Best time for Maldives?</button>
+              <button class="chat-chip" data-q="How does El Niño affect global weather?">What is El Niño?</button>
+              <button class="chat-chip" data-q="Give me a weather forecast summary for London this week">London weekly summary</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PHONE MOCKUP SECTION ========== -->
+  <section class="phone-section">
+    <div class="section-container">
+      <div class="phone-layout">
+        <div class="phone-info">
+          <div class="section-label">MOBILE EXPERIENCE</div>
+          <h2 class="section-title">Weather Intelligence<br /><span class="gradient-text">In Your Pocket</span></h2>
+          <p class="section-sub">The NEXORA mobile experience delivers the full power of our AI climate engine with a seamless, intuitive interface optimized for on-the-go intelligence.</p>
+          <div class="phone-features">
+            <div class="phone-feat"><i class="fas fa-bell"></i> Precision weather alerts</div>
+            <div class="phone-feat"><i class="fas fa-map-marked-alt"></i> Location-aware intelligence</div>
+            <div class="phone-feat"><i class="fas fa-moon"></i> Dark mode & widgets</div>
+            <div class="phone-feat"><i class="fas fa-sync-alt"></i> Background data sync</div>
+          </div>
+          <div class="store-buttons">
+            <a href="#" class="store-btn">
+              <i class="fab fa-apple"></i>
+              <div><small>Download on the</small><strong>App Store</strong></div>
+            </a>
+            <a href="#" class="store-btn">
+              <i class="fab fa-google-play"></i>
+              <div><small>Get it on</small><strong>Google Play</strong></div>
+            </a>
+          </div>
+        </div>
+        <div class="phone-visual">
+          <div class="phone-3d">
+            <div class="phone-frame">
+              <div class="phone-notch"></div>
+              <div class="phone-screen">
+                <div class="phone-screen-content">
+                  <div class="phone-weather-header">
+                    <div class="phone-city">San Francisco</div>
+                    <div class="phone-temp">18°</div>
+                    <div class="phone-cond">Partly Cloudy</div>
+                  </div>
+                  <div class="phone-icon-big"><i class="fas fa-cloud-sun"></i></div>
+                  <div class="phone-mini-stats">
+                    <div><i class="fas fa-tint"></i> 72%</div>
+                    <div><i class="fas fa-wind"></i> 14km/h</div>
+                    <div><i class="fas fa-eye"></i> 10km</div>
+                  </div>
+                  <div class="phone-hourly">
+                    <div class="phone-hour"><span>Now</span><i class="fas fa-cloud-sun"></i><span>18°</span></div>
+                    <div class="phone-hour"><span>3PM</span><i class="fas fa-sun"></i><span>21°</span></div>
+                    <div class="phone-hour"><span>6PM</span><i class="fas fa-cloud"></i><span>17°</span></div>
+                    <div class="phone-hour"><span>9PM</span><i class="fas fa-moon"></i><span>14°</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="phone-home-bar"></div>
+            </div>
+            <div class="phone-glow"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PRICING SECTION ========== -->
+  <section class="pricing-section" id="pricing">
+    <div class="section-container">
+      <div class="section-header">
+        <div class="section-label">PLANS & PRICING</div>
+        <h2 class="section-title">Intelligence for <span class="gradient-text">Every Scale</span></h2>
+        <p class="section-sub">From personal use to global enterprise deployments</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <div class="plan-badge">Starter</div>
+          <div class="plan-price"><span class="price-currency">$</span>0<span class="price-period">/mo</span></div>
+          <div class="plan-desc">Perfect for personal use and exploration</div>
+          <ul class="plan-features">
+            <li><i class="fas fa-check"></i> 5 city searches/day</li>
+            <li><i class="fas fa-check"></i> 3-day forecast</li>
+            <li><i class="fas fa-check"></i> Basic AI queries</li>
+            <li><i class="fas fa-times muted"></i> Hourly precision</li>
+            <li><i class="fas fa-times muted"></i> API access</li>
+          </ul>
+          <button class="btn-ghost plan-btn">Get Started Free</button>
+        </div>
+        <div class="pricing-card featured">
+          <div class="plan-badge popular">Most Popular</div>
+          <div class="plan-price"><span class="price-currency">$</span>19<span class="price-period">/mo</span></div>
+          <div class="plan-desc">For professionals and power users</div>
+          <ul class="plan-features">
+            <li><i class="fas fa-check"></i> Unlimited searches</li>
+            <li><i class="fas fa-check"></i> 14-day forecast</li>
+            <li><i class="fas fa-check"></i> Full AI Core access</li>
+            <li><i class="fas fa-check"></i> Hourly precision data</li>
+            <li><i class="fas fa-times muted"></i> API access</li>
+          </ul>
+          <button class="btn-primary plan-btn">Start Pro Trial</button>
+        </div>
+        <div class="pricing-card">
+          <div class="plan-badge">Enterprise</div>
+          <div class="plan-price"><span class="price-currency">$</span>99<span class="price-period">/mo</span></div>
+          <div class="plan-desc">For teams, businesses and developers</div>
+          <ul class="plan-features">
+            <li><i class="fas fa-check"></i> Everything in Pro</li>
+            <li><i class="fas fa-check"></i> Full REST & GraphQL API</li>
+            <li><i class="fas fa-check"></i> 10M API calls/mo</li>
+            <li><i class="fas fa-check"></i> Custom integrations</li>
+            <li><i class="fas fa-check"></i> Dedicated support</li>
+          </ul>
+          <button class="btn-ghost plan-btn">Contact Sales</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT SECTION ========== -->
+  <section class="contact-section" id="contact">
+    <div class="section-container">
+      <div class="section-header">
+        <div class="section-label">GET IN TOUCH</div>
+        <h2 class="section-title">Let's <span class="gradient-text">Connect</span></h2>
+        <p class="section-sub">Have questions? Our team responds within 24 hours</p>
+      </div>
+      <div class="contact-layout">
+        <div class="contact-info">
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <strong>Email</strong>
+              <p>hello@nexora-climate.ai</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-phone"></i></div>
+            <div>
+              <strong>Phone</strong>
+              <p>+1 (415) 867-5309</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <strong>HQ</strong>
+              <p>One Market Street, San Francisco, CA</p>
+            </div>
+          </div>
+          <div class="contact-socials">
+            <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-linkedin"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-github"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-discord"></i></a>
+          </div>
+        </div>
+        <form class="contact-form" id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" id="contactName" placeholder="John Carter" required />
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" id="contactEmail" placeholder="john@company.com" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Subject</label>
+            <input type="text" id="contactSubject" placeholder="Enterprise API inquiry..." />
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea id="contactMessage" rows="5" placeholder="Tell us about your climate intelligence needs..."></textarea>
+          </div>
+          <button type="submit" class="btn-primary btn-full">
+            <i class="fas fa-paper-plane"></i> Send Message
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-brand">
+          <div class="brand-icon"><i class="fas fa-satellite-dish"></i></div>
+          <span class="brand-name">NEXORA</span>
+          <span class="brand-tag">Climate AI</span>
+        </div>
+        <p class="footer-desc">The world's most advanced AI-powered weather intelligence platform. Real-time forecasts, predictive analytics, and climate insights for the next generation.</p>
+        <div class="footer-badge">
+          <i class="fas fa-shield-alt"></i> SOC 2 Certified
+          <i class="fas fa-lock"></i> AES-256 Encrypted
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Product</h4>
+        <a href="#">Features</a>
+        <a href="#">Pricing</a>
+        <a href="#">API Docs</a>
+        <a href="#">Changelog</a>
+      </div>
+      <div class="footer-links">
+        <h4>Company</h4>
+        <a href="#">About Us</a>
+        <a href="#">Blog</a>
+        <a href="#">Careers</a>
+        <a href="#">Press Kit</a>
+      </div>
+      <div class="footer-links">
+        <h4>Legal</h4>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Policy</a>
+        <a href="#">GDPR</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 NEXORA Climate AI, Inc. All rights reserved. Incorporated in Delaware, USA.</p>
+      <p class="footer-credit">Designed & Developed by <span class="credit-name">Zohaib Khan (ZK)</span></p>
+    </div>
+  </footer>
+
+  <!-- ========== AUTH MODAL ========== -->
+  <div class="modal-overlay" id="authModal">
+    <div class="modal">
+      <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
+      <div class="modal-tabs">
+        <button class="modal-tab active" id="loginTab">Log In</button>
+        <button class="modal-tab" id="registerTab">Sign Up</button>
+      </div>
+
+      <!-- Login Form -->
+      <div id="loginForm" class="auth-form">
+        <div class="auth-header">
+          <div class="auth-icon"><i class="fas fa-satellite-dish"></i></div>
+          <h3>Welcome Back</h3>
+          <p>Sign in to your NEXORA account</p>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="loginEmail" placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="loginPassword" placeholder="••••••••" />
+        </div>
+        <div id="loginError" class="auth-error" style="display:none;"></div>
+        <button class="btn-primary btn-full" id="loginSubmit">
+          <i class="fas fa-sign-in-alt"></i> Sign In
+        </button>
+        <p class="auth-switch">Don't have an account? <a href="#" id="switchToRegister">Sign up free</a></p>
+      </div>
+
+      <!-- Register Form -->
+      <div id="registerForm" class="auth-form" style="display:none;">
+        <div class="auth-header">
+          <div class="auth-icon"><i class="fas fa-user-astronaut"></i></div>
+          <h3>Create Account</h3>
+          <p>Join 2.4M+ NEXORA users</p>
+        </div>
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="regName" placeholder="John Carter" />
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="regEmail" placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="regPassword" placeholder="Min. 8 characters" />
+        </div>
+        <div id="regError" class="auth-error" style="display:none;"></div>
+        <button class="btn-primary btn-full" id="registerSubmit">
+          <i class="fas fa-rocket"></i> Create Account
+        </button>
+        <p class="auth-switch">Already have an account? <a href="#" id="switchToLogin">Sign in</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== TOAST NOTIFICATION ========== -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
